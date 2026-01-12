@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h1>Detalle del empleado {{ usuario }}</h1>
+  <p class="muted">Registro diario de checadas.</p>
+
+  <div class="actions">
+    <a class="btn secondary" href="/nomina/{{ tipo }}">Volver al resumen</a>
+    <a class="btn secondary" href="/nomina/{{ tipo }}/download/detalle">Descargar Excel</a>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <tr>
+      <th>Fecha</th>
+      <th>Checadas</th>
+      <th>Horas registradas</th>
+      <th>Estado</th>
+    </tr>
+
+    {% for d in detalle %}
+    <tr>
+      <td>{{ d["Fecha"] }}</td>
+      <td>{{ d["checadas"] }}</td>
+      <td><pre>{{ d["detalle_horas"] }}</pre></td>
+      <td>
+        {% if d["dia_valido"] %}
+          <span class="tag-ok">Válido</span>
+        {% else %}
+          <span class="tag-bad">Incompleto</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

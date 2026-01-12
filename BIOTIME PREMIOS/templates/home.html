@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2 class="title">Panel de Nóminas</h2>
+    <p class="muted">Selecciona qué tipo de nómina vas a procesar.</p>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <div class="grid2">
+    <a class="card" href="/nomina/empleados" style="text-decoration:none;color:inherit;">
+      <h2 class="title">Nómina Empleados</h2>
+      <p class="muted">Administrativos / empleados generales.</p>
+      <div style="height:12px"></div>
+      <span class="btn primary">Entrar</span>
+    </a>
+
+    <a class="card" href="/nomina/sindicalizados" style="text-decoration:none;color:inherit;">
+      <h2 class="title">Nómina Sindicalizados</h2>
+      <p class="muted">Reglas separadas si aplica.</p>
+      <div style="height:12px"></div>
+      <span class="btn primary">Entrar</span>
+    </a>
+  </div>
+{% endblock %}

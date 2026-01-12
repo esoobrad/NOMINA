@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BIOTIME PREMIOS</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 18px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 8px 12px; border-radius: 8px; border: 1px solid #999; background: #f5f5f5; cursor: pointer; }
+    .btn:hover { background: #eee; }
+    .danger { border-color: #c00; }
+    .ok { background: #c6efce; }
+    .bad { background: #ffc7ce; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #999; padding: 6px; }
+    .muted { color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<h2>BIOTIME PREMIOS</h2>
+<div class="muted">Sube el CSV de “Tarjeta de tiempo” y se calcula premio semanal (MVP).</div>
+
+<div class="card">
+  <form method="POST" enctype="multipart/form-data" class="row">
+    <input type="file" name="archivo" required>
+    <button class="btn" type="submit">Procesar CSV</button>
+    <a class="btn danger" href="/reset" style="text-decoration:none; display:inline-block;">Nuevo periodo / Limpiar</a>
+    <a class="btn" href="/download/resumen" style="text-decoration:none; display:inline-block;">Descargar Excel resumen</a>
+  </form>
+
+  {% if error %}
+    <p style="color:red;"><b>{{ error }}</b></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <form method="POST" action="/config" class="row">
+    <div>
+      <div class="muted">Checadas requeridas por día</div>
+      <input type="number" name="checadas_req" value="{{ checadas_req }}" min="1" max="10">
+    </div>
+    <div>
+      <div class="muted">Días válidos requeridos (semana)</div>
+      <input type="number" name="dias_req" value="{{ dias_req }}" min="1" max="7">
+    </div>
+    <div style="align-self:end;">
+      <button class="btn" type="submit">Aplicar reglas</button>
+    </div>
+  </form>
+</div>
+
+{% if semanal is not none and not semanal.empty %}
+  <div class="card">
+    <h3>Resumen semanal</h3>
+
+    <table>
+      <tr>
+        <th>Usuario</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Días válidos</th>
+        <th>Premio</th>
+        <th>Detalle</th>
+      </tr>
+
+      {% for p in semanal.to_dict(orient="records") %}
+      <tr class="{{ 'ok' if p['premio'] else 'bad' }}">
+        <td>{{ p["No. de Usuario"] }}</td>
+        <td>{{ p["Nombre"] }}</td>
+        <td>{{ p["Apellido"] }}</td>
+        <td><b>{{ p["dias_validos"] }}</b></td>
+        <td>{{ p["premio"] }}</td>
+        <td><a href="/detalle/{{ p['No. de Usuario'] }}">Ver días</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2 class="title">Nómina {{ tipo|capitalize }}</h2>
+    <p class="muted">Sube el CSV y listo.</p>
+
+    <form method="POST" enctype="multipart/form-data" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <input type="file" name="archivo" required>
+      <button class="btn primary" type="submit">Procesar</button>
+      <a class="btn" href="/nomina/{{ tipo }}/download/resumen">Descargar Excel</a>
+      <a class="btn danger" href="/nomina/{{ tipo }}/reset">Nuevo periodo</a>
+    </form>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <div class="card">
+    <h3 class="title">Resumen</h3>
+
+    {% if semanal is not none and not semanal.empty %}
+      <table>
+        <tr>
+          <th>Usuario</th><th>Nombre</th><th>Días válidos</th><th>Premio</th><th></th>
+        </tr>
+        {% for r in semanal.to_dict(orient="records") %}
+          <tr>
+            <td><b>{{ r["No. de Usuario"] }}</b></td>
+            <td>{{ r["Nombre"] }} {{ r["Apellido"] }}</td>
+            <td>{{ r["dias_validos"] }}</td>
+            <td>
+              {% if r["premio"] %}<span class="ok">Sí</span>{% else %}<span class="bad">No</span>{% endif %}
+            </td>
+            <td><a class="btn" href="/nomina/{{ tipo }}/detalle/{{ r['No. de Usuario'] }}">Detalle</a></td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="muted">Aún no hay datos procesados.</p>
+    {% endif %}
+  </div>
+{% endblock %}
